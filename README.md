@@ -1,7 +1,7 @@
 # IMDb Dataset Preprocessing
 
 A data-cleaning pipeline that prepares the IMDb dataset for the rating-prediction models
-built on top of it (see the [IMDb Rating Prediction](#) project).
+built on top of it (see also the [IMDb Top 1000 EDA](https://github.com/aysma1/imdb-top1000-eda) project).
 
 ## Pipeline steps
 
@@ -24,17 +24,23 @@ transformation is visible.
 - **Language:** Python
 - **Libraries:** pandas, scikit-learn (`LabelEncoder`)
 
+## Project structure
+
+```
+preprocessing.py     # the full pipeline
+data/
+  Veri.xlsx                    # raw dataset
+  Veri_AykiriDuzeltilmis.xlsx  # after outlier handling
+  Veri_EksikDuzeltilmis.xlsx   # after imputation
+  Veri_Tam_Islenmis.xlsx       # final, model-ready dataset
+report.docx          # project report (Turkish)
+```
+
 ## Running it
 
 ```bash
-python preprocessing-imdb-dataset.py
+pip install pandas scikit-learn openpyxl
+python preprocessing.py
 ```
 
-Expects `Veri.xlsx` (the raw dataset) in the same folder; produces the intermediate and
-final `.xlsx` files described above.
-
-## Notes
-
-- The repo currently holds the raw data, intermediate outputs, and a `.docx` report
-  alongside the script — moving data files into a `data/` folder would make the repo
-  structure clearer at a glance.
+Reads `data/Veri.xlsx` and writes the intermediate outputs back to `data/`.

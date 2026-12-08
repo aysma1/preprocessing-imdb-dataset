@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 
-veri = pd.read_excel("Veri.xlsx")
+veri = pd.read_excel("data/Veri.xlsx")
 
 print("Dönüşüm Öncesi Veri Seti")
 print(f"Satır Sayısı: {veri.shape[0]}, Sütun Sayısı: {veri.shape[1]}")
@@ -26,7 +26,7 @@ for s in sayisal:
     print(f"{s}: Alt sınır = {alt_sinir:.2f}, Üst sınır = {ust_sinir:.2f}")
 
 print("Aykırı değer problemi tamamlandı.")
-veri_aykiri.to_excel("Veri_AykiriDuzeltilmis.xlsx", index=False)
+veri_aykiri.to_excel("data/Veri_AykiriDuzeltilmis.xlsx", index=False)
 print("\nKaydedildi: Veri_AykiriDuzeltilmis.xlsx")
 
 print("\nDüzeltme Sonrası Özet Bilgiler (Her Sayısal Sütun İçin):")
@@ -57,7 +57,7 @@ for s in kategorik:
 eksik_son = veri_doldurulmus.isnull().sum().sum()
 print(f"\nDoldurma sonrası toplam eksik veri sayısı: {eksik_son}")
 
-veri_doldurulmus.to_excel("Veri_EksikDuzeltilmis.xlsx", index=False)
+veri_doldurulmus.to_excel("data/Veri_EksikDuzeltilmis.xlsx", index=False)
 print("Eksik veri problemi çözülmüş veri kaydedildi: Veri_EksikDuzeltilmis.xlsx")
 
 #one-hot enoding degisken donusumleri
